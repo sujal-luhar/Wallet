@@ -34,18 +34,18 @@ RUN set -eu; \
 COPY . .
 # Add lockfile and package.json's of isolated subworkspace
 # Generate a partial monorepo with a pruned lockfile for a target workspace.
-# Assuming "web" is the name entered in the project's package.json: { name: "web" }
-RUN turbo prune web --docker
+# Assuming "user-app" is the name entered in the project's package.json: { name: "user-app" }
+RUN turbo prune user-app --docker
 
 # ---
 FROM base AS builder
 # First install the dependencies (as they change less often)
 COPY --from=prepare /app/out/json/ .
-RUN yarn install
+RUN pnpm install
 # Build the project
 COPY --from=prepare /app/out/full/ .
 
-RUN yarn turbo build
+RUN pnpm turbo build
 
 # ---
 FROM base AS runner
@@ -55,9 +55,9 @@ RUN adduser --system --uid 1001 nextjs
 USER nextjs
 
 # Automatically leverage output traces to reduce image size
-# https://nextjs.org/docs/advanced-features/output-file-tracing
-COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/apps/web/.next/static ./apps/web/.next/static
-COPY --from=builder --chown=nextjs:nodejs /app/apps/web/public ./apps/web/public
+### Check copy statements from next-config-js/output blog
+COPY --from=builder --chown=nextjs:nodejs /app/apps/user-app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/apps/user-app/.next/static ./apps/user-app/.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/apps/user-app/public ./apps/user-app/public
 
-CMD node apps/web/server.js
+CMD node apps/user-app/server.js

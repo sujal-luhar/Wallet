@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import path from "path";
 
 const nextConfig: NextConfig = {
   // Extra hosts allowed to load the dev server (e.g. testing from a phone on your LAN).
@@ -7,6 +8,9 @@ const nextConfig: NextConfig = {
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean),
+
+  output: "standalone",
+  outputFileTracingRoot: path.join(__dirname, "../../"),
 };
 
 export default nextConfig;
