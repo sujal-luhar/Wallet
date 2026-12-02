@@ -2,14 +2,10 @@
 
 # skeleton
 
-FROM node:19-alpine AS base
+FROM node:26-alpine AS base
 
 # apk is Alpine's package manager.
-# This CMD refreshes the local package index so that 
-# apk knows about the latest available package versions.
-# It does not upgrade installed packages or install new ones.
-RUN apk update
-
+#
 # libc6-compat is an Alpine Linux package providing compatibility files 
 # and dynamic linker symlinks so binaries compiled against the GNU C Library (glibc) 
 # can run on Alpine's musl C library
@@ -29,7 +25,8 @@ WORKDIR /app
 FROM base AS prepare
 RUN apk add --no-cache curl
 # Pin a release compatible with the turbo version in your repository.
-ARG TURBO_VERSION=2.10.5
+# match `pnpm turbo --version`
+ARG TURBO_VERSION=2.10.5 
 RUN set -eu; \
     case "$(uname -m)" in \
       x86_64) target=x86_64-unknown-linux-musl ;; \
@@ -66,11 +63,11 @@ RUN turbo prune user-app --docker
 FROM base AS builder
 # First install the dependencies (as they change less often)
 COPY --from=prepare /app/out/json/ .
-RUN pnpm install
+RUN pnpm install --frozen-lockfile
+# COPY --from=prepare /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
 # Build the project
 COPY --from=prepare /app/out/full/ .
-
-RUN pnpm turbo build
+RUN pnpm turbo build --filter=user-app
 
 # ---
 FROM base AS runner
