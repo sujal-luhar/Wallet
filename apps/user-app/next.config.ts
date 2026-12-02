@@ -9,8 +9,8 @@ const nextConfig: NextConfig = {
     .map((origin) => origin.trim())
     .filter(Boolean),
 
-  // Next.js can automatically create a standalone folder that copies 
-  // only the necessary files for a production deployment including 
+  // Next.js can automatically create a standalone folder in .next/standalone 
+  // that copies only the necessary files for a production deployment including 
   // select files in node_modules.
   // 
   // This will create a folder at .next/standalone 

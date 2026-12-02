@@ -64,22 +64,28 @@ FROM base AS builder
 # First install the dependencies (as they change less often)
 COPY --from=prepare /app/out/json/ .
 RUN pnpm install --frozen-lockfile
-# COPY --from=prepare /app/out/pnpm-lock.yaml ./pnpm-lock.yaml
-# Build the project
+
 COPY --from=prepare /app/out/full/ .
+
+# `prisma generate` takes prisma.config.ts into consideration
+# prisma config has env("DIRECT_DATABASE_URL")
+# `prisma generate` gives err if prisma.config.ts don't find DIRECT_DATABASE_URL
+ARG DIRECT_DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy" 
+ENV DIRECT_DATABASE_URL=$DIRECT_DATABASE_URL
+
 RUN pnpm turbo build --filter=user-app
 
 # ---
 FROM base AS runner
+ENV NODE_ENV=production PORT=3002 HOSTNAME=0.0.0.0
 # Don't run production as root for security reasons
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 USER nextjs
 
 # Automatically leverage output traces to reduce image size
-### Check copy statements from next-config-js/output blog
 COPY --from=builder --chown=nextjs:nodejs /app/apps/user-app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/apps/user-app/.next/static ./apps/user-app/.next/static
-COPY --from=builder --chown=nextjs:nodejs /app/apps/user-app/public ./apps/user-app/public
 
-CMD node apps/user-app/server.js
+EXPOSE 3002
+CMD ["node", "apps/user-app/server.js"]
