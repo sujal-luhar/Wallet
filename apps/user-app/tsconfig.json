@@ -4,6 +4,7 @@
   "compilerOptions": {
     "target": "ES2017",
     "lib": ["dom", "dom.iterable", "esnext"],
+    "noImplicitReturns": true,
     "skipLibCheck": true,
     "strict": true,
     "esModuleInterop": true,

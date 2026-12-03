@@ -77,4 +77,9 @@ export async function POST(req: Request) {
       { status: 201 },
     );
   }
+
+  return NextResponse.json(
+    { message: "Account created. Check your email to verify your account." },
+    { status: 201 },
+  );
 }

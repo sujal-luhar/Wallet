@@ -23,7 +23,8 @@
   ],
   "tasks": {
     "generate": {
-      "cache": false
+      "cache": false,
+      "passThroughEnv": ["DIRECT_DATABASE_URL", "DATABASE_URL", "NEXTAUTH_SECRET"]
     },
     "build": {
       "dependsOn": [
