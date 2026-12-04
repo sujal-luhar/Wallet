@@ -9,6 +9,14 @@ FROM node:26-alpine AS base
 # libc6-compat is an Alpine Linux package providing compatibility files 
 # and dynamic linker symlinks so binaries compiled against the GNU C Library (glibc) 
 # can run on Alpine's musl C library
+# 
+# pre-compiled Node.js tools has native binaries built 
+# specifically for glibc
+# Most Linux systems use glibc as their core C library to 
+# talk to the Linux kernel.
+# but our alpine linux uses muslc
+# so libc6-compat acts as a translator so that they can run 
+# in muslc without any issue
 RUN apk add --no-cache libc6-compat
 
 # Corepack ensures that every project uses the correct version 
@@ -75,6 +83,10 @@ RUN apk add --no-cache openssl
 # to start the server on http://0.0.0.0:8080. (from next.js docs)
 ENV NODE_ENV=production
 ENV PORT=3002
+#  a local Loopback interface (127.0.0.1)
+# HOSTNAME 0.0.0.0 means it accepts connections across all 
+# network interfaces on the machine—including eth0, Wi-Fi, or 
+# loopback—not just one.
 ENV HOSTNAME=0.0.0.0
 
 # Don't run production as root for security reasons
@@ -86,5 +98,9 @@ USER nextjs
 COPY --from=builder --chown=nextjs:nodejs /app/apps/user-app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/apps/user-app/.next/static ./apps/user-app/.next/static
 
+# This EXPOSE is just the metadata/documentation for 
+# conrtainer tools like Docker Compose and Kubernetes 
+# and it tells them which port the application inside 
+# the container is listening on.
 EXPOSE 3002
 CMD ["node", "apps/user-app/server.js"]

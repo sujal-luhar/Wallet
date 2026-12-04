@@ -1,7 +1,5 @@
 # ref: https://turborepo.dev/docs/guides/tools/docker#the-problem
 FROM node:26-alpine AS base
-# muslc C std ibrary will sit between app and linux kernal
-# for binries compiled against glibc we need libc6-compat to run on muslc 
 RUN apk add --no-cache libc6-compat 
 RUN npm install -g corepack
 RUN corepack enable
@@ -38,8 +36,7 @@ FROM base AS runner
 RUN apk add --no-cache openssl
 ENV NODE_ENV=production
 ENV PORT=3003
-#  a local Loopback interface (127.0.0.1)
-ENV HOSTNAME=0.0.0.0
+ENV HOSTNAME=0.0.0.0 
 
 # Don't run production as root for security reasons
 RUN addgroup --system --gid 1001 nodejs
