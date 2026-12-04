@@ -16,6 +16,11 @@ const allowedOrigins = (process.env.ALLOWED_ORIGINS ?? "")
   .map(n => n.trim())
   .filter(n => Boolean(n))
 
+const USER_APP_URL = process.env.USER_APP_URL;
+if (!USER_APP_URL) {
+  throw new Error("USER_APP_URL is missing");
+}
+
 const corsOptions = {
   origin: (
     origin: string | undefined,
@@ -236,7 +241,7 @@ app.post("/mock-bank/process", async (req, res) => {
 
   if (action === "SUCCESS") {
     // 1. Redirect client immediately to the loading page
-    const redirectUrl = `${process.env.NEXT_PUBLIC_USER_APP_URL}/payment-success?txId=${txId}`;
+    const redirectUrl = `${process.env.USER_APP_URL}/payment-success?txId=${txId}`;
     res.redirect(redirectUrl);
 
     // 2. Simulate 3-second bank processing delay before updating DB
@@ -284,7 +289,7 @@ app.post("/mock-bank/process", async (req, res) => {
       data: { status: "FAILED" },
     });
 
-    const redirectUrl = `${process.env.NEXT_PUBLIC_USER_APP_URL}/payment-success?txId=${txId}`;
+    const redirectUrl = `${process.env.USER_APP_URL}/payment-success?txId=${txId}`;
     res.redirect(redirectUrl);
   }
 });
