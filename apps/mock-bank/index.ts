@@ -11,12 +11,10 @@ app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-const allowedOrigins = [
-  "http://localhost:3000",
-  "http://localhost:3001",
-  "http://localhost:3002",
-  "http://localhost:3003",
-];
+const allowedOrigins = (process.env.ALLOWED_ORIGINS ?? "")
+  .split(",")
+  .map(n => n.trim())
+  .filter(n => Boolean(n))
 
 const corsOptions = {
   origin: (
@@ -238,7 +236,7 @@ app.post("/mock-bank/process", async (req, res) => {
 
   if (action === "SUCCESS") {
     // 1. Redirect client immediately to the loading page
-    const redirectUrl = `http://localhost:3002/payment-success?txId=${txId}`;
+    const redirectUrl = `${process.env.NEXT_PUBLIC_USER_APP_URL}/payment-success?txId=${txId}`;
     res.redirect(redirectUrl);
 
     // 2. Simulate 3-second bank processing delay before updating DB
@@ -286,13 +284,13 @@ app.post("/mock-bank/process", async (req, res) => {
       data: { status: "FAILED" },
     });
 
-    const redirectUrl = `http://localhost:3002/payment-success?txId=${txId}`;
+    const redirectUrl = `${process.env.NEXT_PUBLIC_USER_APP_URL}/payment-success?txId=${txId}`;
     res.redirect(redirectUrl);
   }
 });
 
 app.get("/", (req, res) => {
-  res.send("CORS enabled for multiple domains!");
+  res.send("mock-bank HEALTHCHECK!");
 });
 
 app.listen(PORT, () => {
