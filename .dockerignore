@@ -28,7 +28,7 @@ out
 Thumbs.db
 
 # Turborepo and Linters
-.turbo
+**/.turbo
 .eslintcache
 .prettierrc
 

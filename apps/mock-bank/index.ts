@@ -294,8 +294,12 @@ app.post("/mock-bank/process", async (req, res) => {
   }
 });
 
+app.get("/health", (req, res) => {
+  res.status(200).json({ ok: true });
+});
+
 app.get("/", (req, res) => {
-  res.send("mock-bank HEALTHCHECK!");
+  res.send("mock-bank!");
 });
 
 app.listen(PORT, () => {

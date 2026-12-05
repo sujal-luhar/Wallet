@@ -103,4 +103,8 @@ COPY --from=builder --chown=nextjs:nodejs /app/apps/user-app/.next/static ./apps
 # and it tells them which port the application inside 
 # the container is listening on.
 EXPOSE 3002
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:3002/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+
 CMD ["node", "apps/user-app/server.js"]
