@@ -5,7 +5,7 @@ import cors from "cors";
 import { db } from "@wallet/db";
 
 const app = express();
-const PORT = 3001;
+const PORT = Number(process.env.PORT) || 3001;
 
 app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true }));
