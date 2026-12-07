@@ -16,7 +16,7 @@ export default function FundsTabs({ balance }: FundsTabsProps) {
   return (
     <div className="w-full space-y-5 sm:space-y-6">
       {/* Tab Buttons */}
-      <div className="grid w-full max-w-md grid-cols-2 gap-2 sm:gap-3">
+      <div className="grid w-full grid-cols-2 gap-2 sm:gap-3">
         <Button
           type="button"
           size="lg"

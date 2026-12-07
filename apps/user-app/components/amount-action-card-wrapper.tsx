@@ -42,7 +42,7 @@ export function AmountActionCardWrapper({
   children,
 }: AmountActionCardWrapperProps) {
   return (
-    <div className="w-full max-w-md rounded-none border bg-card p-4 shadow-sm sm:p-6">
+    <div className="w-full  rounded-none border bg-card p-4 shadow-sm sm:p-6">
       {/* Header */}
       <div className="mb-5 flex items-start justify-between gap-3 border-b pb-4 sm:mb-6">
         <div className="min-w-0">
