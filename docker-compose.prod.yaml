@@ -22,10 +22,6 @@ x-next-app-env: &next-app-env
   NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?NEXTAUTH_SECRET is required}
   DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
   COOKIE_DOMAIN: ${COOKIE_DOMAIN:?COOKIE_DOMAIN is required}
-  USER_APP_URL: ${USER_APP_URL:?USER_APP_URL is required}
-  MERCHANT_APP_URL: ${MERCHANT_APP_URL:?MERCHANT_APP_URL is required}
-  WEB_APP_URL: ${WEB_APP_URL:?WEB_APP_URL is required}
-  MOCK_BANK_URL: ${MOCK_BANK_URL:?MOCK_BANK_URL is required}
   MOCK_BANK_API_SECRET: ${MOCK_BANK_API_SECRET:?MOCK_BANK_API_SECRET is required}
 
 services:
@@ -53,7 +49,7 @@ services:
         condition: service_completed_successfully
     environment:
       <<: *next-app-env
-      NEXTAUTH_URL: ${USER_APP_URL}
+      NEXTAUTH_URL: ${USER_APP_URL:?USER_APP_URL is required}
       # Email (real SMTP provider in production, Mailpit is local only)
       SMTP_HOST: ${SMTP_HOST:?SMTP_HOST is required}
       SMTP_PORT: ${SMTP_PORT:?SMTP_PORT is required}
@@ -76,7 +72,7 @@ services:
         condition: service_completed_successfully
     environment:
       <<: *next-app-env
-      NEXTAUTH_URL: ${MERCHANT_APP_URL}
+      NEXTAUTH_URL: ${MERCHANT_APP_URL:?MERCHANT_APP_URL is required}
     logging: *default-logging
 
   mock-bank:
@@ -93,7 +89,7 @@ services:
       DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
       MOCK_BANK_API_SECRET: ${MOCK_BANK_API_SECRET:?MOCK_BANK_API_SECRET is required}
       USER_APP_URL: ${USER_APP_URL:?USER_APP_URL is required}
-      ALLOWED_ORIGINS: ${USER_APP_URL},${MERCHANT_APP_URL}
+      ALLOWED_ORIGINS: ${USER_APP_URL},${MERCHANT_APP_URL:?MERCHANT_APP_URL is required}
     logging: *default-logging
 
   nginx:

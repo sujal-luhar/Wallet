@@ -3,6 +3,7 @@
   "ui": "tui",
   "globalEnv": [
     "PORT",
+    "COOKIE_DOMAIN",
     "DATABASE_URL",
     "NEXTAUTH_SECRET",
     "NEXTAUTH_URL",
