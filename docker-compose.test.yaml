@@ -1,0 +1,16 @@
+# docker-compose.test.yaml
+services:
+  nginx:
+    profiles: ["disabled"]
+  migrate:
+    network_mode: host
+  user-app:
+    network_mode: host
+    environment:
+      COOKIE_DOMAIN: ""
+  merchant-app:
+    network_mode: host
+    environment:
+      COOKIE_DOMAIN: ""
+  mock-bank:
+    network_mode: host

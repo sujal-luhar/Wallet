@@ -89,7 +89,7 @@ services:
       DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
       MOCK_BANK_API_SECRET: ${MOCK_BANK_API_SECRET:?MOCK_BANK_API_SECRET is required}
       USER_APP_URL: ${USER_APP_URL:?USER_APP_URL is required}
-      ALLOWED_ORIGINS: ${USER_APP_URL},${MERCHANT_APP_URL:?MERCHANT_APP_URL is required}
+      ALLOWED_ORIGINS: ${USER_APP_URL},${MERCHANT_APP_URL:?MERCHANT_APP_URL is required},${MOCK_BANK_URL:?MOCK_BANK_URL is required}
     logging: *default-logging
 
   nginx:

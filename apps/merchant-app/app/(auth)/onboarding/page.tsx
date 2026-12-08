@@ -38,7 +38,7 @@ export default async function MerchantOnboardingPage() {
               <Input
                 id="businessName"
                 name="businessName"
-                placeholder="e.g. Acme Corp Payments"
+                placeholder="company pvt.ltd."
                 required
               />
             </div>
@@ -51,7 +51,7 @@ export default async function MerchantOnboardingPage() {
                 id="supportEmail"
                 name="supportEmail"
                 type="email"
-                placeholder="support@acme.com"
+                placeholder="support@company.com"
               />
             </div>
 
