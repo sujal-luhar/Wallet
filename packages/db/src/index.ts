@@ -1,6 +1,5 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { withAccelerate } from "@prisma/extension-accelerate";
 
 const url = process.env.DATABASE_URL;
 
@@ -10,17 +9,10 @@ if (!url) {
   );
 }
 
-// prisma:// and prisma+postgres:// URLs go through Prisma Accelerate (production).
+// In Production, use Neon's Connection Pooler URL.
 // Any plain postgres:// URL (local Docker, Neon direct, etc.) uses the pg driver adapter.
-const usesAccelerate =
-  url.startsWith("prisma://") || url.startsWith("prisma+postgres://");
 
 const createClient = (): PrismaClient => {
-  if (usesAccelerate) {
-    return new PrismaClient({ accelerateUrl: url }).$extends(
-      withAccelerate(),
-    ) as unknown as PrismaClient;
-  }
   return new PrismaClient({
     adapter: new PrismaPg({ connectionString: url }),
   });
