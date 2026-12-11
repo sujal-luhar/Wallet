@@ -7,7 +7,7 @@
 server {
     listen 80;
     listen [::]:80;
-    server_name wallet.sujalluhar.com wallet-user.sujalluhar.com wallet-merchant.sujalluhar.com bank.sujalluhar.com;
+    server_name wallet-user.sujalluhar.com wallet-merchant.sujalluhar.com bank.sujalluhar.com;
 
     location /.well-known/acme-challenge/ {
         root /var/www/certbot;
