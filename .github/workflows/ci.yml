@@ -1,0 +1,39 @@
+name: PR CI Checks
+
+on:
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: pr-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint, typecheck, and build apps
+        env:
+          DATABASE_URL: "postgresql://dummy:dummy@localhost:5432/dummy"
+          DIRECT_DATABASE_URL: "postgresql://dummy:dummy@localhost:5432/dummy"
+          NEXTAUTH_SECRET: "ci-build-time-secret-placeholder-min-32-chars"
+          NEXT_PUBLIC_USER_APP_URL: "http://localhost:3002"
+          NEXT_PUBLIC_MERCHANT_APP_URL: "http://localhost:3003"
+          NEXT_PUBLIC_MOCK_BANK_URL: "http://localhost:3001"
+        run: pnpm turbo lint check-types build --filter=user-app --filter=merchant-app --filter=mock-bank
