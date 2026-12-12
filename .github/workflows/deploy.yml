@@ -117,4 +117,4 @@ jobs:
 
 ### GitHub Secrets & Variables Needed
 # * **Secrets:** `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`, `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY`, `EC2_APP_DIR` (the folder on EC2 containing `docker-compose.prod.yaml`, `.env`, and `nginx/`).
-# * **Variables:** `NEXT_PUBLIC_USER_APP_URL`, `NEXT_PUBLIC_MERCHANT_APP_URL`, `NEXT_PUBLIC_MOCK_BANK_URL` (e.g., `https://wallet-user.sujalluhar.com`, `https://wallet-merchant.sujalluhar.com`, `https://bank.sujalluhar.com`).
+# * **Variables:** `NEXT_PUBLIC_USER_APP_URL`, `NEXT_PUBLIC_MERCHANT_APP_URL`, `NEXT_PUBLIC_MOCK_BANK_URL` (e.g., `https://wallet-user.sujalluhar.site`, `https://wallet-merchant.sujalluhar.site`, `https://mock-bank.sujalluhar.site`).

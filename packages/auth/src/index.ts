@@ -8,7 +8,7 @@ import { db } from "@wallet/db";
 import { AppError, signInSchema } from "@wallet/common";
 
 const authSecret = process.env.NEXTAUTH_SECRET;
-const cookieDomain = process.env.COOKIE_DOMAIN; // ".sujalluhar.com" in prod, unset locally
+const cookieDomain = process.env.COOKIE_DOMAIN; // ".sujalluhar.site" in prod, unset locally
 const useSecure = process.env.NEXTAUTH_URL?.startsWith("https://") ?? false;
 
 if (!authSecret) {
