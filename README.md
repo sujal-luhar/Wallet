@@ -1,5 +1,7 @@
 # Wallet
 
+#### [Click to visit the site hosted on AWS EC2](https://wallet-user.sujalluhar.site/signin?callbackUrl=%2Fdashboard)
+
 A digital wallet platform built as a Turborepo + pnpm monorepo: send and receive money (P2P), pay merchants, deposit and withdraw through a mock bank, and manage a merchant account with settlements and refunds.
 
 https://github.com/user-attachments/assets/caad26f1-6e20-4909-be5d-0a92359f8869
